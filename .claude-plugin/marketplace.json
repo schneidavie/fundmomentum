@@ -1,5 +1,6 @@
 {
   "name": "fund-momentum",
+  "description": "Fund Momentum plugins for fundraising research.",
   "owner": { "name": "Fund Momentum", "email": "michael@fundmomentum.vc" },
   "plugins": [
     { "name": "fund-momentum", "source": "./plugins/fund-momentum", "description": "VC funds, fund closes and LPs for fundraising research." }

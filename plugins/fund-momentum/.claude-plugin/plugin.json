@@ -6,5 +6,6 @@
   "homepage": "https://fundmomentum.vc/mcp/claude",
   "repository": "https://github.com/schneidavie/fundmomentum",
   "license": "MIT",
+  "privacyPolicyUrl": "https://fundmomentum.vc/privacy",
   "keywords": ["venture-capital", "fundraising", "investors", "limited-partners"]
 }

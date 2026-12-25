@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fund-momentum": { "type": "http", "url": "https://fundmomentum.vc/_api/mcp/claude" }
+  }
+}

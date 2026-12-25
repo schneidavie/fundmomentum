@@ -218,7 +218,7 @@ For a scheduled workflow, poll `get_changes`, not `search_funds`.
 6. IF Node: stop when `unchanged` is true
 7. Store `next_since` and `etag` for the next run, then loop over `changes`
 
-## Python: LP coverage and LP Radar
+## Python: LP coverage and LP records
 
 Check coverage first. `check_lp_coverage` is free, works with no key and returns counts only:
 never a name or website. Counts under 5 come back as the string `"<5"` and zero as `"none"`, so do
@@ -236,23 +236,12 @@ print(f"{cov['matched']} of {cov['of_total_disclosed']} disclosed LPs match; "
 `Family office / Holding`, `Fund-of-Funds`, …); common spellings such as `family office` are
 normalised. `country` is spelled out in full; two-letter ISO codes are accepted too.
 
-`search_lps` returns the records themselves, up to 25 per call, for the key of an account holding
-[LP Radar](https://fundmomentum.vc/lp-radar) (€199/month or €1,499/year). Agent keys cannot hold it,
-and it is never sold per call, on credits or over MPP. Without it the call fails with HTTP `403` and
-JSON-RPC `-32001` (no payment challenge, nothing charged), and `error.data` still carries the
-coverage for your filters:
+`search_lps` returns the records themselves, up to 25 per call. It works keyless (within the daily
+allowance), on a human key (counted as profile pulls) and on an agent key (1 credit per LP row).
+LP Radar is included in Pro; there is no separate subscription.
 
 ```python
-r = requests.post(BASE_URL, headers={"X-API-Key": API_KEY, "Content-Type": "application/json"}, json={
-    "jsonrpc": "2.0", "method": "tools/call", "id": 1,
-    "params": {"name": "search_lps", "arguments": {"country": "Germany", "limit": 25}},
-})
-body = r.json()
-if "error" in body and body["error"].get("data", {}).get("error_reason") == "lp_access_required":
-    data = body["error"]["data"]
-    print(f"{data['coverage']['matched']} LPs match — LP Radar needed: {data['lp_radar']['url']}")
-else:
-    lps = json.loads(body["result"]["content"][0]["text"])
+lps = mcp_call("search_lps", {"country": "Germany", "backs_emerging_managers": True, "limit": 5})
 ```
 
 The record fields (name, slug, LP type, HQ country and city, geographic focus, website,
@@ -291,8 +280,8 @@ else:                                           # keyless trial or a monthly tie
 ```
 
 The matching failure modes are HTTP status codes: `402` when an agent is out of credits, `429`
-when a monthly quota is exhausted, `401` for an unrecognised key, `403` (`lp_access_required`) for
-`search_lps` without LP Radar.
+when a monthly quota is exhausted, `401` for an unrecognised key, `403` for
+a tool your tier does not include.
 
 ## Recent closes, pulled or pushed
 
@@ -348,7 +337,7 @@ Subscribe, test, list and delete are documented in the
 | `get_gp_profile` | Get General Partner profiles | Pro | `fund_slug` (required), `gp_name` |
 | `match_startup` | Match startup to funds | Pro | `description` (required, max 500 chars), `stage`, `country` |
 | `check_lp_coverage` | Check LP coverage | Free, keyless | `country`, `lp_type` |
-| `search_lps` | Search LP records | LP Radar | `country`, `lp_type`, `limit` (1–25, default 10; above 25 is rejected) |
+| `search_lps` | Search LP records | Free (metered) | `country`, `lp_type`, `limit` (1–25, default 10; above 25 is rejected) |
 | `get_usage` | Get my usage and limits | Free, keyless | none |
 | `send_feedback` | Send feedback to Fund Momentum | Free, keyless | `message` (required, max 1000 chars), `category` (`bug`, `data_issue`, `missing_feature`, `other`), `tool_name` |
 

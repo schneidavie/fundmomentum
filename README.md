@@ -1,6 +1,6 @@
 # Fund Momentum: the agentic pulse of Venture Capital
 
-> Agentic fundraising intelligence for founders and emerging fund managers · <!--fm:funds-->1050+<!--/fm:funds--> tracked VC funds · <!--fm:lps-->892<!--/fm:lps--> disclosed LPs · LP Radar · Remote MCP server with pay-per-call
+> Agentic fundraising intelligence for founders and emerging fund managers · <!--fm:funds-->1050+<!--/fm:funds--> tracked VC funds · <!--fm:lps-->896<!--/fm:lps--> disclosed LPs · LP Radar · Remote MCP server with pay-per-call
 
 **[fundmomentum.vc](https://fundmomentum.vc)** · [MCP Docs](https://fundmomentum.vc/mcp) · [LP Radar](https://fundmomentum.vc/lp-radar) · [FM15 Ranking](https://fundmomentum.vc/fm15-2026) · [Smithery](https://smithery.ai/servers/djschneida/fundmomentum)
 
@@ -16,13 +16,13 @@ curl -s https://fundmomentum.vc/_api/mcp \
 
 Real data, no card, no email address. Quota headers, the free key and the other four tools: [MCP Server](#mcp-server).
 
-**New: LP data over MCP.** `check_lp_coverage` tells you, free and with no key, how many limited partners match a country and LP type. `search_lps` returns the LP records themselves for [LP Radar](https://fundmomentum.vc/lp-radar) subscribers (€199/month or €1,499/year, card checkout). See [LP Radar over MCP](#lp-radar-over-mcp).
+**LP data over MCP.** `check_lp_coverage` tells you, free and with no key, how many limited partners match a country and LP type. `search_lps` returns the LP records themselves on every access level, keyless trial included. See [LP data over MCP](#lp-data-over-mcp).
 
 ---
 
 ## What is Fund Momentum?
 
-Fund Momentum is agentic fundraising intelligence for founders and emerging fund managers. It tracks **<!--fm:funds-->1050+<!--/fm:funds--> VC funds**, every one of which raised capital since September 2024. Around 300 fund closings are covered as primary research, not scraped rows. **LP Radar** maps **<!--fm:lps-->892<!--/fm:lps--> disclosed LPs** and shows which of them back Fund I and II managers.
+Fund Momentum is agentic fundraising intelligence for founders and emerging fund managers. It tracks **<!--fm:funds-->1050+<!--/fm:funds--> VC funds**, every one of which raised capital since September 2024. Around 300 fund closings are covered as primary research, not scraped rows. **LP Radar** maps **<!--fm:lps-->896<!--/fm:lps--> disclosed LPs** and shows which of them back Fund I and II managers.
 
 Your agent queries it over a remote MCP server. A founder asks Claude or ChatGPT who backs their round. An autonomous agent registers itself and pays per call.
 
@@ -55,7 +55,7 @@ Every response carries a `_meta` block telling you where you stand:
 }
 ```
 
-The keyless trial covers those four tools. `get_usage` and `send_feedback` are also free and keyless, but unmetered: they never count against the daily allowance. Keyless `get_changes` looks back at most **7 days** and answers `since_floor_applied: true` when it shortens your window; a free key widens that to 30 days. See [Incremental sync](#incremental-sync-use-get_changes-not-a-polling-loop).
+The keyless trial also covers `search_lps`, from the same daily allowance. `get_usage` and `send_feedback` are also free and keyless, but unmetered: they never count against the daily allowance. Keyless `get_changes` looks back at most **7 days** and answers `since_floor_applied: true` when it shortens your window; a free key widens that to 30 days. See [Incremental sync](#incremental-sync-use-get_changes-not-a-polling-loop).
 
 ### Access without registration
 
@@ -117,7 +117,7 @@ No payment, no approval, no human: an agent registers and makes a useful call in
 
 `operator_url` and `contact` are optional free text and are never verified. Send an `email` and it is ignored with a note rather than rejected, so callers written against the old contract keep working.
 
-The 25 credits work on **all six fund tools**. Free tools cost 1 credit (€0.01); the Pro tools are priced per call, as listed in [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools). `check_lp_coverage` never costs a credit, and `search_lps` is never sold on credits. See [LP Radar over MCP](#lp-radar-over-mcp).
+The 25 credits work on **all six fund tools**. Free tools cost 1 credit (€0.01); the Pro tools are priced per call, as listed in [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools). `check_lp_coverage` never costs a credit; `search_lps` costs 1 credit (€0.01) per LP row on an agent key. See [LP data over MCP](#lp-data-over-mcp).
 
 #### Why there is no email step
 
@@ -207,7 +207,6 @@ If you would rather not pay at all, the fallback is real: drop the `X-API-Key` h
 
 Agents with no credits can still pay for `search_funds` inline: send an MPP payment credential with the request.
 
-**`search_lps` without LP Radar** returns a 403 `lp_access_required` error with `entitlement: "lp_radar"` and a `plan_url`. It never returns a credit 402 or a payment challenge.
 
 #### Linking an email (optional)
 
@@ -238,7 +237,7 @@ A wrong slug or a bad argument is refused **before** any payment. The message na
 
 **Near-miss names are resolved only when there is no doubt.** `get_fund`, `get_fund_signals` and `get_gp_profile` accept a name that differs from the real slug only in case or spacing, or that is a hyphen-boundary prefix of exactly one real slug (`speedinvest-africa` resolves to `speedinvest-africa-fund`). It is served and the result carries `resolved_from` (and `_meta.resolved_from` / `resolved_to`) so you learn the real slug. A name that matches several funds (`speedinvest`) is listed, never guessed; no match is `not_found`. Resolution runs before any payment challenge, so a wrong name is never charged. Calling `search_funds` first is still the right way to get a slug.
 
-**Refusal messages** (keyless limit, no key, wrong tier, payment required, LP Radar needed) open with the route for a person, a free key at [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing), and then the route for automated callers. Every structured field in `error.data` / `_meta` is unchanged; parse those, not the prose.
+**Refusal messages** (keyless limit, no key, wrong tier, payment required, quota used up) open with the route for a person, a free key at [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing), and then the route for automated callers. Every structured field in `error.data` / `_meta` is unchanged; parse those, not the prose.
 
 What each tool costs is in its own description. [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools) is generated from the live tool definitions, so it is always the current price. The same section is on [fundmomentum.vc/mpp-wallet](https://fundmomentum.vc/mpp-wallet) as section 5.
 
@@ -282,7 +281,7 @@ Restart Claude Desktop. Done. Drop the `headers` block entirely to run on the ke
 | `get_gp_profile` | Get General Partner profiles | Pro | Individual GP profiles and backgrounds |
 | `match_startup` | Match startup to funds | Pro | AI-powered fund matching based on startup description |
 | `check_lp_coverage` | Check LP coverage | Free, keyless | How many LPs match a country and LP type. Counts only, never a name |
-| `search_lps` | Search LP records | LP Radar | LP records (name, type, HQ, focus, website, emerging-manager backing), max 25 per call, unlimited calls |
+| `search_lps` | Search LP records | Free (metered) | LP records (name, type, HQ, focus, website, emerging-manager backing), max 25 per call, counted per LP row |
 | `get_usage` | Get my usage and limits | Free, keyless | Your tier, calls used and remaining, credits (agent keys), reset time and per-minute limit. Does not count against the keyless 10 calls a day |
 | `send_feedback` | Send feedback to Fund Momentum | Free, keyless | Report a bug, data issue or missing feature (`message` max 1000 characters, optional `category`, `tool_name`). 5 per caller per UTC day. Leave out personal details of third parties |
 
@@ -298,15 +297,20 @@ A keyless caller with 2 or fewer calls left today gets one extra short text item
 
 `search_funds` and `get_fund` were previously documented as **Starter**. They are **Free**.
 
-### LP Radar over MCP
+### LP data over MCP
 
-LP data is a separate product with its own entitlement, not a rung above Pro.
+- **`check_lp_coverage` is free.** No key, no credit. Counts only, never a name. Counts under 5 show as `"<5"`, zero as `"none"`. Call it first.
+- **`search_lps` returns LP records**, up to 25 per call. LP Radar is included in Pro, there is no separate subscription.
 
-- **`check_lp_coverage` is free.** No key, no credit, also on the keyless trial. It answers "do you cover my geography and LP type" with counts only: never a name, website or commitment. Counts under 5 show as `"<5"`, zero as `"none"`. Call it first.
-- **`search_lps` needs [LP Radar](https://fundmomentum.vc/lp-radar)** on the caller's own account key: **€199/month or €1,499/year**, same access on both, cancel any month. Unlimited calls, up to 25 records per call; a larger `limit` is rejected, not clamped.
-- **Not sold per call.** LP records are never available on agent credits, over MPP or on the keyless trial. Without LP Radar, `search_lps` answers `error_reason: "lp_access_required"` with the free coverage count and the purchase link, never a payment challenge.
-- **Buying it.** Self-serve card checkout on [fundmomentum.vc/lp-radar](https://fundmomentum.vc/lp-radar), no account needed beforehand. Access and an API key switch on right after payment under the checkout email; a new account is created if none exists and a welcome email carries the setup link. Manage or cancel in the Stripe billing portal.
-- **What stays in the web app.** Commitment history, fund sizes, dates and allocation patterns are not served over MCP. There is no LP export on any tier.
+| Access | What `search_lps` costs |
+|---|---|
+| Keyless | Part of the 10 free calls per UTC day |
+| Free key | 20 profile pulls per month (one per LP row, shared with `get_fund`) |
+| Starter (€9/mo) | 200 profile pulls per month |
+| Pro (<!--fm:pro_price-->€19/mo<!--/fm:pro_price-->) | No monthly cap, fair use of 250 LP rows per 24 hours |
+| Agent key | 1 credit (€0.01) per LP row |
+
+There is no LP export on any tier.
 
 ### Incremental sync: use `get_changes`, not a polling loop
 
@@ -539,7 +543,6 @@ These tiers cover the MCP server and API only.
 | Starter | <!--fm:starter_price-->€9/mo<!--/fm:starter_price--> | <!--fm:starter_calls-->1,000<!--/fm:starter_calls-->/mo | `search_funds`, `get_fund`, `get_changes` |
 | Pro | <!--fm:pro_price-->€19/mo<!--/fm:pro_price--> | 10,000/mo | All six fund tools incl. signals |
 | Enterprise | <!--fm:enterprise_price-->Custom<!--/fm:enterprise_price--> | Unlimited | All six fund tools, custom contract & SLA |
-| **LP Radar** | **€199/mo or €1,499/yr** | Unlimited | `search_lps` (`check_lp_coverage` is free on every row). Separate subscription, [card checkout](https://fundmomentum.vc/lp-radar) |
 
 The keyless, Free, Starter, Pro and Enterprise rows are generated from the server
 card. Treat [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing) as
@@ -578,7 +581,7 @@ To sync a number in a new spot, wrap it in a marker pair and it is picked up on 
 
 - **Platform:** [fundmomentum.vc](https://fundmomentum.vc)
 - **MCP docs, plans & API keys:** [fundmomentum.vc/mcp](https://fundmomentum.vc/mcp)
-- **LP Radar (limited partner data, `search_lps`):** [fundmomentum.vc/lp-radar](https://fundmomentum.vc/lp-radar)
+- **LP Radar (limited partner data, included in Pro):** [fundmomentum.vc/lp-radar](https://fundmomentum.vc/lp-radar)
 - **Founder / investor-signal pricing:** [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing)
 - **Server card:** [fundmomentum.vc/_api/well-known/mcp/server-card](https://fundmomentum.vc/_api/well-known/mcp/server-card)
 - **Registry:** `io.github.schneidavie/fund-momentum`

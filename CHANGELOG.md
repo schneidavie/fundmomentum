@@ -6,7 +6,13 @@ All notable changes to the Fund Momentum MCP server.
 
 ### Added
 
+- Claude plugin `fund-momentum` (connector plus `investor-research` skill) under `plugins/`, with a Claude Code marketplace file.
+
 - New agent skill `fundraising-with-fund-momentum` (agentskills format, MIT) in its own folder, released as `skill-v1.0.0`. The server is unchanged.
+
+### Changed
+
+- Docs: LP records are part of every access level and LP Radar is included in Pro.
 
 ## [1.9.0] — 2026-10-28
 

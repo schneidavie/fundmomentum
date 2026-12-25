@@ -20,6 +20,19 @@ Real data, no card, no email address. Quota headers, the free key and the other 
 
 ---
 
+## Claude plugin
+
+The Fund Momentum plugin is in the Claude Directory. It adds the connector and a research skill for investor shortlists, outreach drafts and LP search. No account or key needed.
+
+**[Add it in Claude](https://claude.ai/customize/plugins/id/f02ab6bf-4a56-4205-8c09-ef48d1532eb9%40anthropic-plugin-directory)**, or in Claude Code:
+
+```
+/plugin marketplace add schneidavie/fundmomentum
+/plugin install fund-momentum@fund-momentum
+```
+
+---
+
 ## What is Fund Momentum?
 
 Fund Momentum is agentic fundraising intelligence for founders and emerging fund managers. It tracks **<!--fm:funds-->1050+<!--/fm:funds--> VC funds**, every one of which raised capital since September 2024. Around 300 fund closings are covered as primary research, not scraped rows. **LP Radar** maps **<!--fm:lps-->896<!--/fm:lps--> disclosed LPs** and shows which of them back Fund I and II managers.

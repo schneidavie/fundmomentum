@@ -11,7 +11,8 @@ VC funds, fresh fund closes and limited partners inside Claude and Claude Code, 
 
 ## Example prompts
 
-- Which seed funds in DACH invest in fintech and closed since September?
+- Which seed funds in DACH invest in fintech?
+- What fund closes were added or updated in the last week?
 - Draft a first email to this fund, with sources.
 - Which LPs in Germany have backed emerging managers?
 

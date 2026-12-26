@@ -2,7 +2,7 @@
 
 > Agentic fundraising intelligence for founders and emerging fund managers · <!--fm:funds-->1050+<!--/fm:funds--> tracked VC funds · <!--fm:lps-->896<!--/fm:lps--> disclosed LPs · LP Radar · Remote MCP server with pay-per-call
 
-**[fundmomentum.vc](https://fundmomentum.vc)** · [MCP Docs](https://fundmomentum.vc/mcp) · [LP Radar](https://fundmomentum.vc/lp-radar) · [FM15 Ranking](https://fundmomentum.vc/fm15-2026) · [Smithery](https://smithery.ai/servers/djschneida/fundmomentum)
+**[fundmomentum.vc](https://fundmomentum.vc)** · [MCP Docs](https://fundmomentum.vc/mcp) · [LP Radar](https://fundmomentum.vc/lp-radar) · [FM15 Ranking](https://fundmomentum.vc/fm15-2026)
 
 ## Try it now: no key, no signup
 
@@ -600,7 +600,6 @@ To sync a number in a new spot, wrap it in a marker pair and it is picked up on 
 - **Registry:** `io.github.schneidavie/fund-momentum`
 - **FM15 Ranking:** [fundmomentum.vc/fm15-2026](https://fundmomentum.vc/fm15-2026)
 - **Newsletter:** [schneida.substack.com](https://schneida.substack.com)
-- **Smithery:** [smithery.ai/servers/djschneida/fundmomentum](https://smithery.ai/servers/djschneida/fundmomentum)
 
 ---
 

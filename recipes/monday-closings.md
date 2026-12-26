@@ -24,6 +24,8 @@ hermes cron add --name "fm-monday" "0 8 * * 1" "<the prompt above>"
 
 When `mcp add` asks whether the server requires authentication, answer `n` (the recipe works without a key). A server added this way does not ask for permission on each call.
 
+Scheduled jobs only fire while the Hermes gateway runs. Check with `hermes cron status`; if it is not running, run `hermes gateway install`. Without `--deliver` the result may only be saved under `~/.hermes/cron/output/`, so add for example `--deliver telegram` if you have that platform connected. If `hermes mcp test fundmomentum` reports a missing MCP SDK, run `hermes setup`.
+
 If you installed the Fund Momentum plugin instead, Hermes treats the server as untrusted and asks before each tool. A scheduled run has nobody there to answer, so run the prompt once by hand first and reply `a` (always) for `get_changes` and `get_fund`. Hermes saves that choice per tool.
 
 ## Claude

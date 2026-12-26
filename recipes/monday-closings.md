@@ -22,6 +22,10 @@ hermes mcp add fundmomentum --url "https://fundmomentum.vc/_api/mcp?src=hermes-r
 hermes cron add --name "fm-monday" "0 8 * * 1" "<the prompt above>"
 ```
 
+When `mcp add` asks whether the server requires authentication, answer `n` (the recipe works without a key). A server added this way does not ask for permission on each call.
+
+If you installed the Fund Momentum plugin instead, Hermes treats the server as untrusted and asks before each tool. A scheduled run has nobody there to answer, so run the prompt once by hand first and reply `a` (always) for `get_changes` and `get_fund`. Hermes saves that choice per tool.
+
 ## Claude
 
 Add the Fund Momentum connector, then create a scheduled task for Mondays at 08:00 with the prompt above.

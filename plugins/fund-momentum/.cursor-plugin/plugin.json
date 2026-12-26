@@ -1,0 +1,11 @@
+{
+  "name": "fund-momentum",
+  "version": "1.0.0",
+  "description": "Investor research for founders and emerging fund managers: VC funds, fresh fund closes and limited partners.",
+  "author": { "name": "Fund Momentum", "email": "michael@fundmomentum.vc" },
+  "homepage": "https://fundmomentum.vc/for-agents",
+  "repository": "https://github.com/schneidavie/fundmomentum",
+  "license": "MIT",
+  "logo": ".claude-plugin/icon.png",
+  "keywords": ["venture-capital", "fundraising", "investors", "limited-partners"]
+}

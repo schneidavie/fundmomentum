@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "fund-momentum": { "url": "https://fundmomentum.vc/_api/mcp?src=cursor" }
+  }
+}

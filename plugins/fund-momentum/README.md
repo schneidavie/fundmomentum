@@ -19,3 +19,7 @@ VC funds, fresh fund closes and limited partners inside Claude and Claude Code, 
 ## Data
 
 The plugin sends your search filters to fundmomentum.vc. Privacy policy: https://fundmomentum.vc/privacy. Support: michael@fundmomentum.vc
+
+## Cursor
+
+The Cursor manifest is in `.cursor-plugin/`, the server in `mcp.json`. No configuration needed for the first 10 calls a day.

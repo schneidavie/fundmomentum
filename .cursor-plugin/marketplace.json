@@ -1,0 +1,5 @@
+{
+  "name": "fund-momentum",
+  "owner": { "name": "Fund Momentum", "email": "michael@fundmomentum.vc" },
+  "plugins": [ { "name": "fund-momentum", "source": "./plugins/fund-momentum" } ]
+}

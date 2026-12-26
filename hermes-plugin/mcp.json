@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "fund-momentum": {
+      "type": "streamable-http",
+      "url": "https://fundmomentum.vc/_api/mcp?src=hermes"
+    }
+  }
+}

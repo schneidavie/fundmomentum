@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fund-momentum",
+  "version": "1.0.0",
+  "description": "VC funds, fresh fund closes and limited partners for founders and emerging fund managers, through Fund Momentum's hosted MCP server. No account needed for the first calls.",
+  "author": { "name": "Fund Momentum", "email": "michael@fundmomentum.vc", "url": "https://fundmomentum.vc" },
+  "homepage": "https://fundmomentum.vc/for-agents",
+  "repository": "https://github.com/schneidavie/fundmomentum",
+  "license": "MIT",
+  "keywords": ["mcp", "venture-capital", "fundraising", "investors", "limited-partners"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": { "fund-momentum": { "trust": "untrusted" } }
+    }
+  }
+}

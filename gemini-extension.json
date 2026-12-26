@@ -1,0 +1,11 @@
+{
+  "name": "fund-momentum",
+  "version": "1.0.0",
+  "description": "VC funds, fresh fund closes and limited partners for founders and emerging fund managers. No account needed for the first calls.",
+  "mcpServers": {
+    "fund-momentum": {
+      "type": "http",
+      "url": "https://fundmomentum.vc/_api/mcp?src=gemini"
+    }
+  }
+}

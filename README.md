@@ -39,6 +39,8 @@ Fund Momentum is agentic fundraising intelligence for founders and emerging fund
 
 Your agent queries it over a remote MCP server. A founder asks Claude or ChatGPT who backs their round. An autonomous agent registers itself and pays per call.
 
+Fund Momentum is a commercial service run by Michael Schneider (Austria), who also maintains this repository and receives the fees. On an agent key, `search_funds` costs 1 credit (€0.01) per fund returned and `search_lps` 1 credit per LP row, so one search can cost several credits.
+
 **Why it exists:** a fund list ages fast. Funds stop deploying, GPs move on and theses drift. A fund that just closed has capital to deploy, so that is where Fund Momentum starts. Every fund profile carries a provenance block naming its source, the date it was last checked and a confidence level.
 
 > The counts above are generated, not typed. [`scripts/sync-counts.sh`](scripts/sync-counts.sh)
@@ -130,7 +132,7 @@ No payment, no approval, no human: an agent registers and makes a useful call in
 
 `operator_url` and `contact` are optional free text and are never verified. Send an `email` and it is ignored with a note rather than rejected, so callers written against the old contract keep working.
 
-The 25 credits work on **all six fund tools**. Free tools cost 1 credit (€0.01); the Pro tools are priced per call, as listed in [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools). `check_lp_coverage` never costs a credit; `search_lps` costs 1 credit (€0.01) per LP row on an agent key. See [LP data over MCP](#lp-data-over-mcp).
+The 25 credits work on **all six fund tools**. `search_funds` costs 1 credit (€0.01) per fund returned, `get_fund` 1 credit per call, and `get_changes` 1 credit per poll that returns changes; the Pro tools are priced per call, as listed in [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools). `check_lp_coverage` never costs a credit; `search_lps` costs 1 credit (€0.01) per LP row on an agent key. See [LP data over MCP](#lp-data-over-mcp).
 
 #### Why there is no email step
 

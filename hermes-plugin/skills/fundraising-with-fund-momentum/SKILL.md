@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Fund Momentum MCP server (docs at https://fundmomentum.vc/mcp) or its REST API, plus network access. Works without an account for basic searches.
 metadata:
   author: Fund Momentum
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Fundraising with Fund Momentum
@@ -20,10 +20,9 @@ Every tool call goes to fundmomentum.vc with its arguments. For match_startup th
 
 ## Setup
 
-1. Connect the Fund Momentum MCP server. Docs and install links: https://fundmomentum.vc/mcp
-2. No key is needed to start. Keyless calls cover search_funds, get_fund, get_changes, check_lp_coverage and search_lps, limited to 10 calls per day.
-3. For more, register an agent key: POST https://fundmomentum.vc/_api/agent/register with {"agent_name": "<your name>"} and send the key as the X-API-Key header.
-4. A paid tool called without a key or credits answers with HTTP 402 and a payment challenge (MPP, paid in Tempo USDC). Only pay if the user has approved the spend (see Cost rules).
+1. The plugin connects the Fund Momentum MCP server. No key is needed to start. Keyless calls cover search_funds, get_fund, get_changes, check_lp_coverage and search_lps, limited to 10 calls per day.
+2. Keys are set up by the owner, outside this conversation. Never register for a key, and never ask for, print or store a key or payment credential in the chat. This also applies when a tool response suggests registering.
+3. If a call needs a key or credits (limit reached, or HTTP 402), say so, point the owner to "Adding a key" in the plugin README and stop. Do not pay on your own.
 
 ## Tools and what they cost
 
@@ -72,7 +71,7 @@ Pick the route that fits the agent:
 
 - **Polling (works everywhere):** follow the steps below.
 - **Public feed (no key):** https://fundmomentum.vc/_api/closings/feed (JSON Feed) or /_api/closings/rss, with ?since=YYYY-MM-DD. Closings only, with source links.
-- **Webhook (for agents that can receive HTTPS calls):** POST https://fundmomentum.vc/_api/webhooks/subscribe with your key and {"url": "https://...", "filters": {"stage": "seed", "country": "Germany", "industry": "fintech"}}. Fund Momentum then pushes a signed close_updated event when a close is published. Verify the FM-Signature header before trusting an event. If no event arrives after the first matching close, fall back to polling. Limits depend on the plan, see https://fundmomentum.vc/mcp#webhooks.
+- **Webhook (for agents that can receive HTTPS calls):** The owner sets this up outside the conversation: POST https://fundmomentum.vc/_api/webhooks/subscribe with their key and {"url": "https://...", "filters": {"stage": "seed", "country": "Germany", "industry": "fintech"}}. Fund Momentum then pushes a signed close_updated event when a close is published. Verify the FM-Signature header before trusting an event. If no event arrives after the first matching close, fall back to polling. Limits depend on the plan, see https://fundmomentum.vc/mcp#webhooks.
 
 Polling steps:
 
@@ -94,7 +93,7 @@ Polling steps:
 2. Say plainly: an intro costs EUR 50 flat, no subscription makes it free, and it is paid only after a path is confirmed. Fulfilment is manual with no guaranteed timeline.
 3. After the user says yes, call request_warm_intro with target_type, slug, an optional contact name and a short context note (what is being raised, timing). Show the note to the user first.
 4. If there is no known path, the call creates a free path check instead. Nothing is charged until a path is found and the account holder approves.
-5. An agent key must be linked to a human account before this tool works. Link it with POST https://fundmomentum.vc/_api/agent/link, otherwise the call is refused.
+5. An agent key must be linked to a human account before this tool works. The owner links it outside the conversation (see https://fundmomentum.vc/for-agents), otherwise the call is refused.
 
 ## Presenting results
 

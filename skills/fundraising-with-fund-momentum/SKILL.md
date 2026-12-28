@@ -10,6 +10,8 @@ metadata:
 
 # Fundraising with Fund Momentum
 
+Fund Momentum is a commercial service run by Michael Schneider (Austria), who also publishes this skill and receives the fees listed below.
+
 Fund Momentum tracks actively deploying VC funds, their latest closes, investor signals and a set of LPs. This skill tells you when to call which tool, what it costs and how to present the result. Use it for fundraising work only: investor lists, outreach prep, closing alerts, LP search, warm intros.
 
 ## Setup
@@ -38,6 +40,7 @@ Pro subscribers get signals, GP profiles and match_startup included. Check the t
 
 ## Cost rules
 
+- search_funds and search_lps charge per result, so one search can cost several credits. Ten funds are 10 credits (EUR 0.10); 25 LP rows are 25 credits (EUR 0.25). Set limit and max_credits before searching.
 - Start with free calls. Never use a paid tool when a keyless one answers the question.
 - Tell the user the price before a paid call. For several calls, give the total first.
 - Ask for approval before spending more than EUR 1 in one task, and always before request_warm_intro.

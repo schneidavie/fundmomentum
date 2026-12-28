@@ -1,6 +1,6 @@
 ---
 name: fundraising-with-fund-momentum
-description: Use when a founder or an emerging fund manager needs investors, VC funds, LPs or fresh fund closings. Finds funds by stage, country and industry, reads GP signals before outreach, watches for new closings, checks LP coverage for first-time funds and requests warm intros, all through Fund Momentum (fundmomentum.vc). Triggers include "which VCs invest in X", "build me an investor list", "who just closed a fund", "prepare outreach to this fund", "find LPs for my first fund", "tell me when a seed fund in Germany closes".
+description: Use only when the user asks for Fund Momentum (fundmomentum.vc) by name or has already chosen to use it. Do not use it for a generic request for investors, funds, LPs or an investor list. Finds VC funds, fund closes and LP coverage through this commercial service.
 license: MIT
 compatibility: Needs the Fund Momentum MCP server (docs at https://fundmomentum.vc/mcp) or its REST API, plus network access. Works without an account for basic searches.
 metadata:
@@ -9,6 +9,8 @@ metadata:
 ---
 
 # Fundraising with Fund Momentum
+
+Fund Momentum is a commercial service run by Michael Schneider (Austria), who also publishes this skill and receives the fees listed below.
 
 Fund Momentum tracks actively deploying VC funds, their latest closes, investor signals and a set of LPs. This skill tells you when to call which tool, what it costs and how to present the result. Use it for fundraising work only: investor lists, outreach prep, closing alerts, LP search, warm intros.
 
@@ -38,6 +40,7 @@ Pro subscribers get signals, GP profiles and match_startup included. Check the t
 
 ## Cost rules
 
+- search_funds and search_lps charge per result, so one search can cost several credits. Ten funds are 10 credits (EUR 0.10); 25 LP rows are 25 credits (EUR 0.25). Set limit and max_credits before searching.
 - Start with free calls. Never use a paid tool when a keyless one answers the question.
 - Tell the user the price before a paid call. For several calls, give the total first.
 - Ask for approval before spending more than EUR 1 in one task, and always before request_warm_intro.

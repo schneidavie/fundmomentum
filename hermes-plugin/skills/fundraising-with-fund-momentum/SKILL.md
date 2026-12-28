@@ -1,6 +1,6 @@
 ---
 name: fundraising-with-fund-momentum
-description: Use only when the user asks for Fund Momentum (fundmomentum.vc) by name or has already chosen to use it. Do not use it for a generic request for investors, funds, LPs or an investor list. Finds VC funds, fund closes and LP coverage through this commercial service.
+description: "Only if user names Fund Momentum; skip generic requests."
 license: MIT
 compatibility: Needs the Fund Momentum MCP server (docs at https://fundmomentum.vc/mcp) or its REST API, plus network access. Works without an account for basic searches.
 metadata:

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Fund Momentum MCP server (docs at https://fundmomentum.vc/mcp) or its REST API, plus network access. Works without an account for basic searches.
 metadata:
   author: Fund Momentum
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Fundraising with Fund Momentum
@@ -13,6 +13,10 @@ metadata:
 Fund Momentum is a commercial service run by Michael Schneider (Austria), who also publishes this skill and receives the fees listed below.
 
 Fund Momentum tracks actively deploying VC funds, their latest closes, investor signals and a set of LPs. This skill tells you when to call which tool, what it costs and how to present the result. Use it for fundraising work only: investor lists, outreach prep, closing alerts, LP search, warm intros.
+
+## Privacy
+
+Every tool call goes to fundmomentum.vc with its arguments. For match_startup this includes the startup description, which Fund Momentum sends to Anthropic's Claude API for matching. Arguments are kept for up to 90 days. Tell the user this before the first match_startup call and leave out anything confidential. Full policy: https://fundmomentum.vc/privacy
 
 ## Setup
 

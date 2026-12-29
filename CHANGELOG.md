@@ -4,6 +4,16 @@ All notable changes to the Fund Momentum MCP server.
 
 ## [Unreleased]
 
+### Breaking
+
+- `POST /_api/agent/register` now requires the account owner's `email`.
+
+### Changed
+
+- Daily total of EUR 1,000 for all payments made without a key.
+- `request_warm_intro` needs a second call with `confirm: true`.
+- README and developer examples: current spend caps and top-up amounts.
+
 ### Added
 
 - Claude plugin `fund-momentum` (connector plus `investor-research` skill) under `plugins/`, with a Claude Code marketplace file.

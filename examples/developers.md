@@ -13,17 +13,17 @@ curl -s https://fundmomentum.vc/_api/mcp \
   -d '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"search_funds","arguments":{"stage":"seed","country":"Germany","limit":5}},"id":1}'
 ```
 
-Once you hit the daily cap, a free key raises it to <!--fm:free_calls-->300<!--/fm:free_calls--> calls/month and widens the `get_changes` window to 30 days. Humans subscribe and copy a key at [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing); [fundmomentum.vc/mcp](https://fundmomentum.vc/mcp) has the plans and client setup. Agents can self-register:
+Once you hit the daily cap, a free key raises it to <!--fm:free_calls-->300<!--/fm:free_calls--> calls/month and widens the `get_changes` window to 30 days. Humans subscribe and copy a key at [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing); [fundmomentum.vc/mcp](https://fundmomentum.vc/mcp) has the plans and client setup. Agents can self-register with the account owner's email:
 
 ```bash
 curl -s https://fundmomentum.vc/_api/agent/register \
   -H "Content-Type: application/json" \
-  -d '{"agent_name":"your-agent-name"}'
+  -d '{"agent_name":"your-agent-name","email":"you@yourcompany.com"}'
 ```
 
-There is **no `email` field**. That returns `201` with `"api_key"`, `"agent_id"` and
-`"agent_credits": 25` with no payment, no approval and no human, so an agent can register and make a
-useful call in the same second. The credits work on all six fund tools. The key is returned once; only a
+`email` is **required**: ask the account owner, never invent one. A confirmation mail goes to it. The request returns `201` with `"api_key"`, `"agent_id"` and
+`"agent_credits": 25` with no payment and no approval (once per email address). The key works
+immediately. The credits work on all six fund tools. The key is returned once; only a
 hash is stored.
 
 New keys are capped at 3 per IP and 10 per /24 per UTC day (`429` beyond that, naming both escape
@@ -41,8 +41,9 @@ tempo wallet login
 tempo request -X POST --json '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"get_fund_signals","arguments":{"slug":"speedinvest-africa-fund"}},"id":1}' https://fundmomentum.vc/_api/mcp
 ```
 
-To buy a balance up front instead, `POST /_api/agent/credits/topup` with `{"amount_eur":20}`
-(5/20/50/100) and pay the same challenge. Spending is capped at €1,000 per payer per UTC day, checked
+To buy a balance up front instead, `POST /_api/agent/credits/topup` with `{"amount_eur":80}`
+(10, 80 or 500) and pay the same challenge. Pay-per-call spending is capped at €100 per key (or per IP address without a key) per UTC day, all
+payments without a key together at €1,000 a day, and top-ups at €1,000 per key a day, checked
 *before* any challenge is issued.
 
 The challenge is on a standard `WWW-Authenticate: Payment ...` header. A paid response carries

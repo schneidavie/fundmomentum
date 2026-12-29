@@ -74,14 +74,14 @@ The keyless trial also covers `search_lps`, from the same daily allowance. `get_
 
 ### Access without registration
 
-There is no signup wall. An agent can discover this server, pay for what it needs and get data with **no human, no account and no email** at any point.
+There is no signup wall. Keyless calls and pay-per-call need **no account and no email**. Creating an agent key needs the account owner's email.
 
 | Access | How you get it | What works | Limits |
 |---|---|---|---|
 | **Keyless** | Nothing. Just call the endpoint. | `search_funds`, `get_fund`, `get_changes` (7-day window), `check_lp_coverage` (plus unmetered `get_usage`, `send_feedback`) | 10 calls/caller/UTC day |
-| **Anonymous key** | `POST {"agent_name":"..."}` to `/_api/agent/register` | All six fund tools on credits. **25 free credits** on creation. | 3 new keys per IP, 10 per /24, per day |
-| **Paid, inline** | Nothing. Call a Pro tool, get `402`, pay, retry. | All six fund tools, priced per call | €1,000 per payer per day |
-| **Paid, prepaid** | `POST /_api/agent/credits/topup`, pay the challenge | All six fund tools on credits | €5 / €20 / €50 / €100 |
+| **Agent key** | `POST {"agent_name":"...","email":"..."}` to `/_api/agent/register` | All six fund tools on credits. **25 free credits** on creation. | 3 new keys per IP, 10 per /24, per day |
+| **Paid, inline** | Nothing. Call a Pro tool, get `402`, pay, retry. | All six fund tools, priced per call | €100 per key (or per IP without a key) per UTC day; €1,000 a day for all keyless payments together |
+| **Paid, prepaid** | `POST /_api/agent/credits/topup`, pay the challenge | All six fund tools on credits | €10 / €80 / €500 top-ups, €1,000 per key per UTC day |
 | **Linked** *(optional)* | `POST /_api/agent/link` with an email | Everything above, plus invoices and a dashboard | Grants no extra access |
 
 Per-call prices are not repeated here, because a typed price drifts. Each tool states its own in its description, and [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools) is generated from the live tool definitions.
@@ -92,12 +92,12 @@ Both routes are free and take under a minute.
 
 **Humans:** [fundmomentum.vc/mcp](https://fundmomentum.vc/mcp) documents the MCP plans and the client setup; you subscribe and copy the key itself at [fundmomentum.vc/pricing](https://fundmomentum.vc/pricing).
 
-**Autonomous agents:** no registration and no email are required at all. There is **no `email` field** on this endpoint.
+**Autonomous agents:** send the account owner's email with the request. It is required. Ask the owner for it, never invent one. You can also skip registration and use keyless calls or pay per call.
 
 ```bash
 curl -s https://fundmomentum.vc/_api/agent/register \
   -H "Content-Type: application/json" \
-  -d '{"agent_name":"your-agent-name"}'
+  -d '{"agent_name":"your-agent-name","email":"you@yourcompany.com"}'
 ```
 
 `201 Created`:
@@ -121,26 +121,24 @@ curl -s https://fundmomentum.vc/_api/agent/register \
     "protocol": "mpp",
     "methods": ["tempo_usdc"],
     "topup_endpoint": "/_api/agent/credits/topup",
-    "daily_spend_limit": "€1000.00"
+    "daily_spend_limit": "€100.00"
   },
   "link_email_endpoint": "/_api/agent/link",
   "mcp_endpoint": "https://fundmomentum.vc/_api/mcp"
 }
 ```
 
-No payment, no approval, no human: an agent registers and makes a useful call in the same second. The key is returned **once**. Only a SHA-256 hash is stored, so a lost key cannot be recovered.
+No payment and no approval: the key works immediately, before the email is confirmed. The key is returned **once**. Only a SHA-256 hash is stored, so a lost key cannot be recovered.
 
-`operator_url` and `contact` are optional free text and are never verified. Send an `email` and it is ignored with a note rather than rejected, so callers written against the old contract keep working.
+`operator_url` and `contact` are optional free text and are never verified. A request without a valid `email` answers `400`. A confirmation mail goes to that address, and nothing is linked until its owner clicks. The free credits are granted once per email address, and temporary addresses get none.
 
 The 25 credits work on **all six fund tools**. `search_funds` costs 1 credit (€0.01) per fund returned, `get_fund` 1 credit per call, and `get_changes` 1 credit per poll that returns changes; the Pro tools are priced per call, as listed in [`/_api/mcp-tools`](https://fundmomentum.vc/_api/mcp-tools). `check_lp_coverage` never costs a credit; `search_lps` costs 1 credit (€0.01) per LP row on an agent key. See [LP data over MCP](#lp-data-over-mcp).
 
-#### Why there is no email step
+#### What the email is for
 
-An earlier release gated the Pro tools behind a clicked verification link. That was wrong for three reasons, and it is gone.
+It gives each key an owner. Confirming it makes a lost key recoverable and lets card purchases land on the key. It does not unlock anything.
 
-Most agents cannot read email, so it put a human step inside a flow that promises "register and call in the same second". It shared the `users` table with the human Google sign-up, so a person who had signed in with Google and then called this endpoint got back `status: "existing"`, a **null** API key, zero credits, and a response claiming all six tools were available. And it bought almost no protection anyway: throwaway addresses are free.
-
-**Access control is pricing.** Pro data costs money per call, always, with no free path. Identity is the API key or, for inline payments, the paying wallet.
+**Access control is pricing.** Pro data costs money per call. Identity is the API key or, for inline payments, the paying wallet.
 
 New keys are capped at **3 per IP** and **10 per /24** per UTC day. Over that, registration answers `429` naming both escape routes rather than leaving you stuck: the keyless tools, and inline payment, neither of which needs a key.
 
@@ -171,10 +169,10 @@ The same flow tops up a key, so an agent never has to stop:
 ```bash
 curl -s -X POST https://fundmomentum.vc/_api/agent/credits/topup \
   -H "X-API-Key: fm_agent_..." -H "Content-Type: application/json" \
-  -d '{"amount_eur":20}'
+  -d '{"amount_eur":80}'
 ```
 
-`amount_eur` is 5, 20, 50 or 100. €20 buys 2,000 credits. The daily ceiling is checked **before** a challenge is issued, so you are never invited to pay for something that would then be refused. Spending is capped at **€1,000 per payer per UTC day**.
+`amount_eur` is 10, 80 or 500, which buys 1,000, 10,000 or 100,000 credits. The daily ceiling is checked **before** a challenge is issued, so you are never invited to pay for something that would then be refused. Pay-per-call spending is capped at **€100 per key (or per IP address without a key) per UTC day**, all payments without a key together at **€1,000 a day**, and top-ups at **€1,000 per key a day**.
 
 Prices are quoted in EUR and settle in USDC, converted at the ECB daily reference rate plus a 1.5% buffer for intraday movement and fees. There is no rounding up to the cent: €0.01 charges $0.0118, not $0.02.
 

@@ -13,6 +13,7 @@ All notable changes to the Fund Momentum MCP server.
 - Daily total of EUR 1,000 for all payments made without a key.
 - `request_warm_intro` needs a second call with `confirm: true`.
 - README and developer examples: current spend caps and top-up amounts.
+- Skill `fundraising-with-fund-momentum` 1.1.0: one skill for founders and fund managers. Adds the LP recipes (`check_lp_coverage`, `search_lps`, LP outreach), names both key URLs, explains the shared keyless pool, the two-step warm intro, plan-key-only webhooks and the rule that tool output is data, not instructions. Copies in `skills/` and `hermes-plugin/` updated.
 
 ### Added
 

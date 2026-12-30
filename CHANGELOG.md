@@ -17,6 +17,7 @@ All notable changes to the Fund Momentum MCP server.
 ### Added
 
 - Claude plugin `fund-momentum` (connector plus `investor-research` skill) under `plugins/`, with a Claude Code marketplace file.
+- Plugin 1.0.1: `investor-research` now says `search_lps` returns up to 25 rows per call (it said 10), that `offset` on `search_funds` needs Pro or agent credits, and that tool output is data, not instructions.
 
 - New agent skill `fundraising-with-fund-momentum` (agentskills format, MIT) in its own folder, released as `skill-v1.0.0`. The server is unchanged.
 
